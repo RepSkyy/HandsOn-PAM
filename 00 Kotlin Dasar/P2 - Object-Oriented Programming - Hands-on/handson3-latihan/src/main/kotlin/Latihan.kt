@@ -21,13 +21,20 @@
 // TODO 4: Buat NetworkResult.Error sebagai "data class" yang membawa property
 // message: String, turunan dari NetworkResult.
 // data class Error(val message: String) : NetworkResult()
+sealed class NetworkResult
+
+object Loading : NetworkResult()
+
+data class Success(val data: String) : NetworkResult()
+
+data class Error(val message: String) : NetworkResult()
 
 fun describe(result: NetworkResult): String {
     // TODO 5: Gunakan `when` exhaustive (tanpa "else") untuk menangani ketiga
     // kemungkinan: Loading, Success, Error. Kompiler akan MEMAKSA kamu menangani
     // semuanya begitu Loading/Success/Error sudah jadi subclass NetworkResult.
     return when (result) {
-        is Loading -> "Sedang memuat..."
+        Loading -> "Sedang memuat..."
         is Success -> "Berhasil: ${result.data}"
         is Error -> "Gagal: ${result.message}"
     }
