@@ -38,17 +38,14 @@ fun App() {
         var screen by remember { mutableStateOf(Screen.Menu) }
 
         Surface(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp)
-                    .verticalScroll(rememberScrollState())
-            ) {
+            Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
                 if (screen != Screen.Menu) {
                     Button(onClick = { screen = Screen.Menu }) { Text("< Kembali ke Menu") }
                 }
                 when (screen) {
-                    Screen.Menu -> {
+                    Screen.Menu -> Column(
+                        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                    ) {
                         Text("Hands-on Pertemuan 6")
                         Text("Networking — Ktor Client & JSON")
                         Screen.entries.filter { it != Screen.Menu }.forEach { s ->
