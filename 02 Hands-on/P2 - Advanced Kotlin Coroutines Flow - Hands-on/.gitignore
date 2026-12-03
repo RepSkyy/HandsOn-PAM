@@ -5,6 +5,12 @@ build/
 out/
 *.iml
 
-# Solusi hands-on (jawaban) — tidak ikut di-commit, mahasiswa hanya dapat soal latihan
+# Abaikan solusi lain, kecuali tiga modul yang diminta pada proyek ini.
 solusi/
 *-solusi/
+!handson1-solusi/
+!handson1-solusi/**
+!handson2-solusi/
+!handson2-solusi/**
+!handson3-solusi/
+!handson3-solusi/**
