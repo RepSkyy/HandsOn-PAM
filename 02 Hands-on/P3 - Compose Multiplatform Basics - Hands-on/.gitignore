@@ -9,6 +9,8 @@ local.properties
 captures/
 .cxx/
 
-# Solusi hands-on (jawaban) — tidak ikut di-commit, mahasiswa hanya dapat soal latihan
+# Solusi latihan ini dipublikasikan untuk referensi.
 solusi/
 *-solusi/
+!composeApp/src/commonMain/kotlin/com/itera/pam/p3/solusi/
+!composeApp/src/commonMain/kotlin/com/itera/pam/p3/solusi/**
