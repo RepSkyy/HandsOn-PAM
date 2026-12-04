@@ -29,9 +29,9 @@ Hubungkan 2 layar ("home" dan "detail") dengan `NavHost` + `NavController`: tomb
 - **Konsep:** `rememberNavController()`, `NavHost`, `composable(route)`, `navigate()`, `popBackStack()`.
 
 ### 2. `Handson2PassingData.kt` — Passing Data via Arguments
-Daftar item di Home, tap salah satu untuk membuka Detail dengan `itemId` yang benar, dikirim lewat route argument (`"detail/{itemId}"`).
+Daftar item di Home, tap salah satu untuk membuka Detail dengan `itemId` yang benar. Gunakan route bertipe yang ditandai `@Serializable`, lalu baca argumen dengan `backStackEntry.toRoute<ItemDetailRoute>()`.
 
-- **Konsep:** `navArgument`, `NavType.IntType`, membaca `backStackEntry.arguments`.
+- **Konsep:** route bertipe, `@Serializable`, `navController.navigate(ItemDetailRoute(itemId))`, `toRoute<T>()`.
 
 ### 3. `Handson3BottomNavigation.kt` — Bottom Navigation
 3 tab (Home/Search/Profil) dengan `NavigationBar` + `NavigationBarItem`, terhubung ke satu `NavHost`.
@@ -43,7 +43,7 @@ Daftar item di Home, tap salah satu untuk membuka Detail dengan `itemId` yang be
 
 | Error | Penyebab | Solusi |
 |---|---|---|
-| `IllegalArgumentException: Navigation destination that matches route ... cannot be found` | Route yang dipanggil di `navigate()` tidak sama persis dengan yang didaftarkan di `composable(...)`, atau tipe argumen tidak cocok | Pastikan string route (termasuk placeholder `{itemId}`) sama persis, dan tipe `navArgument` sesuai nilai yang dikirim |
+| Destination bertipe tidak ditemukan saat `navigate()` | Tipe route yang dikirim tidak sama dengan tipe route yang didaftarkan di `composable<T>()` | Pastikan `navigate()` menerima instance dari kelas `@Serializable` yang sama dengan tipe generic `composable<T>()` |
 | Back stack menumpuk / tombol Back harus ditekan berkali-kali saat pindah tab | `navigate()` dipanggil tanpa `popUpTo` | Tambahkan blok `popUpTo(startDestinationId) { saveState = true }` + `launchSingleTop = true` + `restoreState = true`, seperti di Handson3 |
 | Data hilang saat kembali ke tab sebelumnya | Lupa `restoreState = true` pada `navigate()`, atau lupa `saveState = true` pada `popUpTo` | Pasangkan keduanya — salah satu saja tidak cukup |
 | Gradle sync gagal resolve `org.jetbrains.androidx.navigation:navigation-compose` | Versi `navigationCompose` di `gradle/libs.versions.toml` (saat ini `2.8.0-alpha10`) mungkin sudah usang | Cek versi stabil terbaru di [Navigation Compose Multiplatform releases](https://maven.google.com) atau dokumentasi resmi, lalu update `libs.versions.toml` |

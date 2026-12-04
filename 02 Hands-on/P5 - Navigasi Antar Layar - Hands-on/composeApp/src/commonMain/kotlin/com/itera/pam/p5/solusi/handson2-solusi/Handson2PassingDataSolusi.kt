@@ -8,11 +8,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
+import androidx.navigation.toRoute
+import kotlinx.serialization.Serializable
+
+@Serializable
+private data object ItemListRoute
+
+@Serializable
+private data class ItemDetailRoute(val itemId: Int)
 
 private data class ItemSolusi(val id: Int, val name: String)
 
@@ -26,14 +32,11 @@ private val itemsSolusi = listOf(
 fun Handson2ScreenSolusi() {
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = "home") {
-        composable("home") { HomeListSolusi(navController) }
-        composable(
-            route = "detail/{itemId}",
-            arguments = listOf(navArgument("itemId") { type = NavType.IntType })
-        ) { entry ->
-            val itemId = entry.arguments?.getInt("itemId") ?: -1
-            DetailItemSolusi(navController, itemId)
+    NavHost(navController = navController, startDestination = ItemListRoute) {
+        composable<ItemListRoute> { HomeListSolusi(navController) }
+        composable<ItemDetailRoute> { entry ->
+            val route = entry.toRoute<ItemDetailRoute>()
+            DetailItemSolusi(navController, route.itemId)
         }
     }
 }
@@ -43,7 +46,7 @@ private fun HomeListSolusi(navController: NavHostController) {
     Column(modifier = Modifier.padding(16.dp)) {
         Text("Daftar Item")
         itemsSolusi.forEach { item ->
-            Button(onClick = { navController.navigate("detail/${item.id}") }) {
+            Button(onClick = { navController.navigate(ItemDetailRoute(item.id)) }) {
                 Text(item.name)
             }
         }
